@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Dr. Rajendra Kumar Asati — Experienced General Physician in Tiroda with 27+ years of practice. Two clinic locations at Kachewani Bus Stop and Berdipar."/>
+<meta name="robots" content="index, follow"/>
+<title>Dr. Rajendra Kumar Asati — General Physician, Tiroda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080b12;
+    --surface: #0e1220;
+    --card: #121828;
+    --border: #ffffff0f;
+    --gold: #c8a96e;
+    --gold-light: #e2c98f;
+    --gold-dim: #c8a96e22;
+    --blue: #3b82f6;
+    --blue-dim: #3b82f618;
+    --text: #eef0f5;
+    --muted: #7a80a0;
+    --soft: #b0b8d0;
+    --green: #25d366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .loader-bar {
+    width: 200px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .loader-bar::after {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    animation: loadBar 1.6s ease forwards;
+  }
+  @keyframes loadBar {
+    to { left: 0; }
+  }
+  .loader-sub {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── BG GLOW ── */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, #1a2a4a44 0%, transparent 70%),
+      radial-gradient(ellipse 50% 35% at 80% 80%, #2a1a0a22 0%, transparent 70%);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: #080b12dd;
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 12px 60px; }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+  }
+  .nav-logo span {
+    color: var(--muted);
+    font-size: 0.7rem;
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #080b12;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: #0e1220f5;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 24px 32px;
+    z-index: 199;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mob-cta {
+    background: var(--gold);
+    color: #080b12;
+    text-align: center;
+    padding: 14px;
+    font-weight: 600;
+    border-bottom: none;
+    margin-top: 8px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    gap: 60px;
+  }
+  .hero-content { flex: 1; max-width: 620px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid #c8a96e55;
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-title-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--soft);
+    line-height: 1.85;
+    max-width: 500px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #080b12;
+    padding: 14px 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 30px #c8a96e28; }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--soft);
+    padding: 14px 30px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-wa {
+    background: var(--green);
+    color: #fff;
+    padding: 14px 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-wa:hover { background: #1ebe55; transform: translateY(-2px); }
+
+  /* Hero card */
+  .hero-card {
+    flex: 0 0 360px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 38px;
+    position: relative;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .hero-card-icon {
+    width: 60px; height: 60px;
+    background: var(--gold-dim);
+    border: 1px solid #c8a96e55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin-bottom: 22px;
+  }
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .hero-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+  .hours-list { list-style: none; }
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--soft);
+  }
+  .hours-list li:last-child { border-bottom: none; }
+  .hours-list li span { color: var(--gold); font-weight: 500; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; padding: 96px 60px; }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .section-desc {
+    color: var(--soft);
+    font-size: 0.97rem;
+    line-height: 1.85;
+    max-width: 540px;
+    margin-bottom: 52px;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .about-img-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-dim) 0%, transparent 50%);
+  }
+  .about-placeholder { font-size: 6rem; opacity: 0.12; }
+  .about-tag {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    background: var(--gold);
+    color: #080b12;
+    padding: 18px 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .about-tag span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .about-content { padding-left: 20px; }
+  .about-feature { display: flex; gap: 16px; margin-bottom: 26px; }
+  .about-feature-icon {
+    width: 42px; height: 42px;
+    min-width: 42px;
+    background: var(--blue-dim);
+    border: 1px solid #3b82f622;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+  .about-feature h4 { font-size: 0.97rem; font-weight: 600; margin-bottom: 5px; }
+  .about-feature p { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--card);
+    padding: 34px 30px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: #1a1f30; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon { font-size: 1.9rem; margin-bottom: 18px; display: block; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 10px; }
+  .service-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--surface); border-top: 1px solid var(--border); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testi-card:hover { border-color: #c8a96e44; transform: translateY(-4px); }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.9rem; color: var(--soft); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+  .testi-author { font-size: 0.8rem; font-weight: 600; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+  .testi-location { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+  .testi-quote {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  /* ── HEALTH TIPS ── */
+  .tips { border-top: 1px solid var(--border); }
+  .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 26px 22px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .tip-card:hover { border-color: #c8a96e44; transform: translateY(-3px); }
+  .tip-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+  .tip-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; color: var(--gold); }
+  .tip-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── CLINICS ── */
+  .clinics { background: var(--surface); border-top: 1px solid var(--border); }
+  .clinics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .clinic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 38px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .clinic-card:hover { border-color: #c8a96e55; transform: translateY(-4px); }
+  .clinic-num {
+    position: absolute;
+    top: 22px; right: 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ffffff08;
+    line-height: 1;
+  }
+  .clinic-card-icon {
+    width: 50px; height: 50px;
+    background: var(--gold-dim);
+    border: 1px solid #c8a96e55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+  .clinic-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 5px; color: var(--gold); }
+  .clinic-location { font-size: 0.82rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 22px; }
+  .clinic-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 13px; font-size: 0.88rem; color: var(--soft); }
+  .clinic-detail-icon {
+    width: 28px; height: 28px;
+    min-width: 28px;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .clinic-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .clinic-wa-btn:hover { background: #1ebe55; transform: translateY(-2px); }
+
+  /* ── APPOINTMENT ── */
+  .appt-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .appt-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 42px;
+    position: relative;
+  }
+  .appt-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 15px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--card); }
+  .form-group textarea { resize: vertical; min-height: 96px; }
+  .form-submit {
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .form-submit:hover { background: #1ebe55; transform: translateY(-2px); }
+  .success-msg {
+    display: none;
+    background: #0d2a1a;
+    border: 1px solid #2a6a3a;
+    color: #6fcf97;
+    padding: 14px 18px;
+    font-size: 0.87rem;
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .contact-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 26px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .contact-block:hover { border-color: #c8a96e44; }
+  .contact-block-icon {
+    width: 46px; height: 46px;
+    min-width: 46px;
+    background: var(--gold-dim);
+    border: 1px solid #c8a96e44;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-block h4 { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .contact-block p { font-size: 0.92rem; color: var(--text); line-height: 1.6; }
+  .contact-block a { color: var(--gold); text-decoration: none; }
+  .contact-block a:hover { color: var(--gold-light); }
+
+  /* ── FLOATING WA BUTTON ── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 300;
+    width: 58px; height: 58px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    box-shadow: 0 4px 20px #25d36644;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waBounce 2s 2s ease both;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 6px 28px #25d36666; }
+  .wa-float-tooltip {
+    position: absolute;
+    right: 68px;
+    background: #1a2030;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .wa-float:hover .wa-float-tooltip { opacity: 1; }
+  @keyframes waBounce {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── BACK TO TOP ── */
+  #backToTop {
+    position: fixed;
+    bottom: 96px;
+    right: 30px;
+    z-index: 300;
+    width: 42px; height: 42px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  #backToTop:hover { background: var(--gold); color: #080b12; }
+  #backToTop.show { display: flex; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050810;
+    border-top: 1px solid var(--border);
+    padding: 44px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .footer-logo span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.7rem; color: var(--muted); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  .footer-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; max-width: 260px; margin-top: 12px; }
+  .footer-col h5 { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+  .footer-emergency { font-size: 0.78rem; color: var(--soft); }
+  .footer-emergency a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 64px 24px; }
+    .hero { flex-direction: column; padding: 110px 24px 60px; gap: 40px; }
+    .hero-card { flex: none; width: 100%; }
+    .about-grid, .appt-wrapper, .clinics-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-content { padding-left: 0; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; gap: 16px; }
+    .tips-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 36px 24px; }
+    .footer-top { flex-direction: column; }
+    .divider { margin: 0 24px; }
+    .about-tag { bottom: -10px; right: 10px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .tips-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">Dr. Rajendra Kumar Asati</div>
+  <div class="loader-bar"></div>
+  <div class="loader-sub">General Physician · Tiroda</div>
+</div>
+
+<div class="bg-glow"></div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/919637604170?text=Hello%20Dr.%20Asati%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+  💬
+  <span class="wa-float-tooltip">Book on WhatsApp</span>
+</a>
+
+<!-- BACK TO TOP -->
+<div id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    Dr. Asati
+    <span>General Physician · Tiroda</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clinics">Clinics</a></li>
+    <li><a href="#tips">Health Tips</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#appointment" class="nav-cta">Book Appointment</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#clinics" onclick="closeMenu()">Clinics</a>
+  <a href="#tips" onclick="closeMenu()">Health Tips</a>
+  <a href="#appointment" onclick="closeMenu()">Contact</a>
+  <a href="#appointment" class="mob-cta" onclick="closeMenu()">📲 Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Healthcare Since 1997</div>
+    <h1>Dr. Rajendra<br>Kumar <span class="gold">Asati</span></h1>
+    <div class="hero-title-sub">General Physician · Tiroda</div>
+    <p class="hero-desc">
+      With over 27 years of dedicated medical practice, Dr. Asati brings compassionate, expert care to every patient. Serving the community across two clinics in Tiroda with commitment, precision, and heart.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">27+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Clinic Locations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Patients Served</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn-primary">Book Appointment</a>
+      <a href="https://wa.me/919637604170?text=Hello%20Dr.%20Asati%2C%20I%20need%20an%20appointment." target="_blank" class="btn-wa" rel="noopener">💬 WhatsApp</a>
+      <a href="#clinics" class="btn-outline">Our Clinics</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-icon">🕐</div>
+    <h3>Clinic Hours</h3>
+    <p>Open round the clock. Walk-ins welcome anytime.</p>
+    <ul class="hours-list">
+      <li>Monday – Sunday <span>Open 24/7</span></li>
+      <li>Day &amp; Night <span>Always Available</span></li>
+      <li>Emergencies <span>Anytime, Always</span></li>
+      <li>Holidays <span>We're Here</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-box">
+        <span class="about-placeholder">👨‍⚕️</span>
+        <div class="about-tag">27+ Years<span>of Healing</span></div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">About the Doctor</div>
+      <h2 class="section-title">Compassionate Care,<br>Every Single Day</h2>
+      <p style="color:var(--soft);font-size:0.94rem;line-height:1.88;margin-bottom:34px;">
+        Dr. Rajendra Kumar Asati is a highly experienced General Physician with over 27 years of dedicated medical service in Tiroda. Known for his patient-first approach, he has helped thousands of families stay healthy — providing accurate diagnoses and effective treatments with genuine care and warmth.
+      </p>
+      <div class="about-feature">
+        <div class="about-feature-icon">🎓</div>
+        <div>
+          <h4>Highly Qualified & Experienced</h4>
+          <p>Decades of continued learning and clinical expertise, serving patients across all age groups with precision.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">❤️</div>
+        <div>
+          <h4>Patient-Centered Approach</h4>
+          <p>Every patient is treated with respect, empathy, and personalized attention — not just a case number.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🏥</div>
+        <div>
+          <h4>Two Convenient Locations</h4>
+          <p>Accessible clinics at Kachewani Bus Stop and Berdipar, Tiroda — open 24/7 for your convenience.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🚨</div>
+        <div>
+          <h4>24/7 Emergency Availability</h4>
+          <p>Always available for emergencies — call anytime, day or night. Your health never waits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center;margin-bottom:52px;">
+    <div class="section-label" style="display:block;">What We Treat</div>
+    <h2 class="section-title" style="margin-bottom:12px;">Comprehensive Medical Services</h2>
+    <p style="color:var(--soft);font-size:0.94rem;line-height:1.8;max-width:500px;margin:0 auto;">
+      From routine check-ups to complex diagnoses, Dr. Asati provides a full spectrum of general medicine services.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🩺</span>
+      <h3>General Check-ups</h3>
+      <p>Routine physical exams, preventive health screenings, and wellness consultations for all age groups.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤒</span>
+      <h3>Fever & Infections</h3>
+      <p>Diagnosis and treatment of viral, bacterial infections, common cold, flu, and seasonal illnesses.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💊</span>
+      <h3>Chronic Disease Management</h3>
+      <p>Long-term care for diabetes, hypertension, thyroid disorders, and other chronic conditions.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🫁</span>
+      <h3>Respiratory Care</h3>
+      <p>Treatment for cough, asthma, bronchitis, breathing difficulties, and respiratory infections.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧾</span>
+      <h3>Prescriptions & Referrals</h3>
+      <p>Expert prescriptions, lab test recommendations, and specialist referrals when needed.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">👨‍👩‍👧</span>
+      <h3>Family Healthcare</h3>
+      <p>Trusted medical care for the whole family — children, adults, and senior citizens alike.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🩸</span>
+      <h3>Blood Pressure & Diabetes</h3>
+      <p>Regular monitoring and management of BP, sugar levels, and related lifestyle conditions.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏃</span>
+      <h3>Preventive Healthcare</h3>
+      <p>Vaccinations, lifestyle guidance, and early detection screenings to keep you healthy.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚨</span>
+      <h3>Emergency Care</h3>
+      <p>Available 24/7 for emergencies including acute pain, injuries, and urgent medical needs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="text-align:center;margin-bottom:52px;">
+    <div class="section-label" style="display:block;">Patient Reviews</div>
+    <h2 class="section-title" style="margin-bottom:12px;">What Patients Say</h2>
+    <p style="color:var(--soft);font-size:0.94rem;max-width:480px;margin:0 auto;line-height:1.8;">
+      Thousands of families in Tiroda trust Dr. Asati for their healthcare needs.
+    </p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Dr. Asati ne mere pura family ka ilaj kiya hai. Bahut achhe doctor hain — samjhte hain badi seedhi baat se aur bilkul sahi treatment dete hain.</p>
+      <div class="testi-author">Ramesh Patel</div>
+      <div class="testi-location">Kachewani, Tiroda</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">27 saal ka experience clearly dikhta hai. Mere bache ko bukhaar tha, unhone raat ko bhi dekha. Bahut caring doctor hain. Highly recommended!</p>
+      <div class="testi-author">Sunita Bai</div>
+      <div class="testi-location">Berdipar, Tiroda</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Mera sugar aur BP dono unke treatment se control mein hai. Bahut affordable fees aur bade achhe insaan hain. God bless Dr. Asati saab!</p>
+      <div class="testi-author">Mohan Thakur</div>
+      <div class="testi-location">Tiroda</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HEALTH TIPS -->
+<section class="tips" id="tips">
+  <div style="text-align:center;margin-bottom:48px;">
+    <div class="section-label" style="display:block;">Stay Healthy</div>
+    <h2 class="section-title" style="margin-bottom:12px;">Health Tips from Dr. Asati</h2>
+    <p style="color:var(--soft);font-size:0.94rem;max-width:460px;margin:0 auto;line-height:1.8;">Simple habits that make a big difference to your daily health.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="tip-icon">💧</span>
+      <h4>Stay Hydrated</h4>
+      <p>Drink at least 8 glasses of water daily. Dehydration causes fatigue, headaches, and poor immunity.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🥗</span>
+      <h4>Eat Balanced</h4>
+      <p>Include fruits, vegetables, and protein in every meal. Avoid excessive oil, salt, and sugar.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🚶</span>
+      <h4>Walk Daily</h4>
+      <p>Just 30 minutes of walking each day reduces risk of diabetes, BP, and heart problems significantly.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">😴</span>
+      <h4>Sleep 7–8 Hours</h4>
+      <p>Good sleep is the body's natural medicine. It repairs cells, boosts immunity, and reduces stress.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLINICS -->
+<section class="clinics" id="clinics">
+  <div class="section-label">Our Locations</div>
+  <h2 class="section-title">Two Clinics,<br>One Commitment</h2>
+  <p class="section-desc">Open 24/7 — visit Dr. Asati at either location anytime.</p>
+
+  <div class="clinics-grid">
+    <div class="clinic-card">
+      <div class="clinic-num">01</div>
+      <div class="clinic-card-icon">🏥</div>
+      <h3>Clinic One</h3>
+      <div class="clinic-location">Kachewani Bus Stop, Tiroda</div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">📍</div>
+        <div>Near Kachewani Bus Stop, Tiroda, Maharashtra</div>
+      </div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">🕐</div>
+        <div>Open 24/7 — Every Day Including Holidays</div>
+      </div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">📞</div>
+        <div><a href="tel:+919637604170" style="color:var(--gold);text-decoration:none;">+91 96376 04170</a></div>
+      </div>
+      <a href="https://wa.me/919637604170?text=Hello%20Dr.%20Asati%2C%20I%20want%20to%20visit%20Kachewani%20clinic.%20Please%20confirm%20appointment." target="_blank" class="clinic-wa-btn" rel="noopener">💬 WhatsApp Appointment</a>
+    </div>
+
+    <div class="clinic-card">
+      <div class="clinic-num">02</div>
+      <div class="clinic-card-icon">🏥</div>
+      <h3>Clinic Two</h3>
+      <div class="clinic-location">Berdipar, Tiroda</div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">📍</div>
+        <div>Berdipar Area, Tiroda, Maharashtra</div>
+      </div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">🕐</div>
+        <div>Open 24/7 — Every Day Including Holidays</div>
+      </div>
+      <div class="clinic-detail">
+        <div class="clinic-detail-icon">📞</div>
+        <div><a href="tel:+919637604170" style="color:var(--gold);text-decoration:none;">+91 96376 04170</a></div>
+      </div>
+      <a href="https://wa.me/919637604170?text=Hello%20Dr.%20Asati%2C%20I%20want%20to%20visit%20Berdipar%20clinic.%20Please%20confirm%20appointment." target="_blank" class="clinic-wa-btn" rel="noopener">💬 WhatsApp Appointment</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div class="appt-wrapper">
+    <div>
+      <div class="section-label">Book a Visit</div>
+      <h2 class="section-title">Schedule Your<br>Appointment</h2>
+      <p class="section-desc" style="margin-bottom:36px;">Fill the form and your appointment details will be sent directly to Dr. Asati on WhatsApp.</p>
+
+      <div class="contact-block">
+        <div class="contact-block-icon">📞</div>
+        <div>
+          <h4>Phone (Call Anytime)</h4>
+          <p><a href="tel:+919637604170">+91 96376 04170</a></p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-icon">💬</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.me/919637604170" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p><a href="mailto:rajendrakumarasati37@gmail.com">r***********37@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-icon">📍</div>
+        <div>
+          <h4>Locations</h4>
+          <p>Kachewani Bus Stop &amp; Berdipar, Tiroda, MH</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="appt-form">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:26px;">Book via WhatsApp</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="Rahul" id="fname" autocomplete="off"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma" id="lname" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" placeholder="+91 98765 43210" id="phone" autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label>Email (Optional)</label>
+        <input type="email" placeholder="your@email.com" id="email" autocomplete="off"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Clinic *</label>
+          <select id="clinic">
+            <option value="">Select Clinic</option>
+            <option>Kachewani Bus Stop</option>
+            <option>Berdipar</option>
+            <option>Any Available</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="appt-date"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Reason for Visit</label>
+        <textarea placeholder="Briefly describe your symptoms or reason..." id="reason"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">💬 Send via WhatsApp</button>
+      <div class="success-msg" id="success-msg">
+        ✅ WhatsApp opened! Just press Send to confirm your appointment.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        Dr. Rajendra Kumar Asati
+        <span>General Physician · Tiroda, Maharashtra</span>
+      </div>
+      <p class="footer-desc">27+ years of compassionate, expert medical care. Available 24/7 across two clinic locations in Tiroda.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="#about">About Dr. Asati</a></li>
+        <li><a href="#services">Medical Services</a></li>
+        <li><a href="#clinics">Clinic Locations</a></li>
+        <li><a href="#tips">Health Tips</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul class="footer-links">
+        <li><a href="tel:+919637604170">+91 96376 04170</a></li>
+        <li><a href="https://wa.me/919637604170" target="_blank" rel="noopener">WhatsApp Us</a></li>
+        <li><a href="mailto:rajendrakumarasati37@gmail.com">Email Dr. Asati</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Dr. Rajendra Kumar Asati. All rights reserved.</div>
+    <div class="footer-emergency">🚨 Emergency? Call <a href="tel:+919637604170">+91 96376 04170</a> anytime.</div>
+  </div>
+</footer>
+
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+      setTimeout(() => document.getElementById('loader').remove(), 700);
+    }, 1800);
+  });
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 80) { nav.classList.add('scrolled'); btn.classList.add('show'); }
+    else { nav.classList.remove('scrolled'); btn.classList.remove('show'); }
+  });
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── APPOINTMENT FORM ──
+  const dateInput = document.getElementById('appt-date');
+  dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+  function submitForm() {
+    const fname  = document.getElementById('fname').value.trim();
+    const lname  = document.getElementById('lname').value.trim();
+    const phone  = document.getElementById('phone').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const clinic = document.getElementById('clinic').value;
+    const date   = document.getElementById('appt-date').value;
+    const reason = document.getElementById('reason').value.trim();
+
+    if (!fname || !phone || !clinic || !date) {
+      alert('Kripya apna naam, phone number, clinic, aur date zaroor bharen.');
+      return;
+    }
+
+    const dateFormatted = new Date(date).toLocaleDateString('en-IN', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    const msg =
+`🏥 *New Appointment Request*
+
+👤 *Patient:* ${fname} ${lname}
+📞 *Phone:* ${phone}${email ? '\n✉️ *Email:* ' + email : ''}
+📍 *Clinic:* ${clinic}
+📅 *Date:* ${dateFormatted}${reason ? '\n🩺 *Reason:* ' + reason : ''}
+
+_Sent via Dr. Asati Website_`;
+
+    window.open(`https://wa.me/919637604170?text=${encodeURIComponent(msg)}`, '_blank');
+
+    document.getElementById('success-msg').style.display = 'block';
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ WhatsApp Opened!';
+    btn.style.background = '#1a5c2a';
+  }
+
+  // ── SECURITY: Disable right-click & common shortcuts ──
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && ['u','s','a','c','p'].includes(e.key.toLowerCase())) ||
+      (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()))
+    ) e.preventDefault();
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll(
+    '.service-card, .clinic-card, .contact-block, .about-feature, .testi-card, .tip-card'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
